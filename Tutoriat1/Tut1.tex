@@ -1,0 +1,299 @@
+\documentclass[fleqn]{extarticle}
+\usepackage{amssymb}
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{automata, positioning, arrows, calc}
+
+\begin{document}
+
+L19 = $\left\{a^nb^k \big| (n+k)\%2=0\right\}$\\
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting] (q0) {$q_0$};
+  \node[state] (q1) [above=of q0] {$q_1$};
+  \node[state, accepting] (q2) [right=of q1] {$q_2$};
+  \node[state] (q3) [right=of q0] {$q_3$};
+
+  \path[->]
+    (q0) edge [bend right] node {a} (q1)
+    (q0) edge node {b} (q3)
+    (q1) edge [bend right] node {a} (q0)
+    (q1) edge node {b} (q2)
+    (q2) edge [bend right] node {b} (q3)
+    (q3) edge [bend right] node {b} (q2);
+\end{tikzpicture}
+
+L15 = $\left\{w \in \{0, 1, 2, ... 9\}^* \big| w\%3 = 0\right\}$\\
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting] (q0) {$q_0$};
+  \node[state] (q1) [above right=of q0] {$q_1$};
+  \node[state] (q2) [below right=of q0] {$q_2$};
+
+  \path[->]
+	($(q0)+(0.3,15pt)$) edge node {1, 4, 7} ($(q1)+(-0.4,-5pt)$)
+	($(q0)+(0.3,-15pt)$) edge node {2, 5, 8} ($(q2)+(-0.4,5pt)$)
+	(q0) edge [in=90, out=135, looseness=5] node {0, 3, 6, 9} (q0)
+	($(q1)+(0.15,-13pt)$) edge node {1, 4, 7} ($(q2)+(0.15,13pt)$)
+	($(q1)+(-0.35,-10pt)$) edge node {2, 5, 8} ($(q0)+(0.35,10pt)$)
+	(q1) edge [loop right] node {0, 3, 6, 9} ()
+	($(q2)+(-0.35,10pt)$) edge node {1, 4, 7} ($(q0)+(0.35,-10pt)$)
+	($(q2)+(-0.15,13pt)$) edge node {2, 5, 8} ($(q1)+(-0.15,-13pt)$)
+	(q2) edge [loop right] node {0, 3, 6, 9} ();
+\end{tikzpicture}
+
+L20 = $\left\{w \in \{0, 1\}^* \big| w \in b_2, w\%5=0\right\}$\\
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting] (q0) {$q_0$};
+  \node[state] (q1) [right=of q0] {$q_1$};
+  \node[state] (q2) [below=of q1] {$q_2$};
+  \node[state] (q3) [right=of q1] {$q_3$};
+  \node[state] (q4) [below=of q2] {$q_4$};
+
+  \path[->]
+    (q0) edge node {1} (q1)
+    (q0) edge [loop above] node {0} (q0)
+    (q1) edge node {1} (q3)
+    (q1) edge node {0} (q2)
+    (q2) edge node {1} (q0)
+    (q2) edge node {0} (q4)
+    (q3) edge node {1} (q2)
+    (q3) edge [bend right] node [above] {0} (q1)
+    (q4) edge [loop left] node {1} (q4)
+    (q4) edge [bend right] node {0} (q3);
+
+\end{tikzpicture}\\
+\\
+
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial] (q5) {$q_5$};
+  \node[state, accepting] (q0) [above=of q5] {$q_0$};
+  \node[state] (q3) [right=of q0] {$q_3$};
+  \node[state] (q4) [right=of q3] {$q_4$};
+  \node[state] (q1) [above right=of q0] {$q_1$};
+  \node[state] (q2) [right=of q1] {$q_2$};
+  
+  \path[->]
+    (q5) edge node [below] {a} (q3)
+    (q5) edge node {$\lambda$} (q0)
+    (q0) edge [bend right] node {$\lambda$} (q3)
+    (q0) edge node {a} (q1)
+    (q1) edge [bend right] node {b} (q2)
+    (q2) edge [bend right] node {a} (q1)
+    (q3) edge [bend right] node {b} (q0)
+    (q3) edge [bend right] node {a} (q4)
+    (q3) edge node [right] {$\lambda$} (q1)
+    (q3) edge node [right] {$\lambda$} (q2)
+    (q3) edge [loop below] node {a} ()
+    (q4) edge [bend right] node {b} (q3)
+    (q4) edge node [above] {$\lambda$} (q2)
+    (q4) edge [loop, in=45, out=90, looseness=5] node {b} (q4);
+\end{tikzpicture}
+
+\begin{align*}
+&\langle q_0 \rangle = \{q_0, q_1, q_2, q_3\} \Rightarrow \text{ adaug $\lambda$ de la $q_0$ la $q_1, q_2$}\\
+&\langle q_1 \rangle = \{q_1\}\\
+&\langle q_2 \rangle = \{q_2\}\\
+&\langle q_3 \rangle = \{q_1, q_2, q_3\}\\
+&\langle q_4 \rangle = \{q_4, q_2\}\\
+&\langle q_5 \rangle = \{q_0, q_1, q_2, q_3, q_5\} \Rightarrow \text{ adaug $\lambda$ de la $q_0$ la $q_1, q_2, q_3$}
+\end{align*}
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting, draw=blue] (q5) {$q_5$};
+  \node[state, accepting] (q0) [above=of q5] {$q_0$};
+  \node[state] (q3) [right=of q0] {$q_3$};
+  \node[state] (q4) [right=of q3] {$q_4$};
+  \node[state] (q1) [above right=of q0] {$q_1$};
+  \node[state] (q2) [right=of q1] {$q_2$};
+  
+  \path[->, dashed, blue]
+    (q5) edge [in=180, out=135] node {$\lambda$} (q1)
+    (q5) edge [in=0, out=0, looseness=1.75] node [right] {$\lambda$} (q2)
+    (q0) edge [in=135, out=95] node {$\lambda$} (q2);
+  \path[->]
+    (q5) edge node [below right] {a, \color{blue}{$\lambda$}} (q3)
+    (q5) edge node {$\lambda$} (q0)
+    (q0) edge [bend right] node {$\lambda$} (q3)
+    (q0) edge node {a, \color{blue}{$\lambda$}} (q1)
+    (q1) edge [bend right] node {b} (q2)
+    (q2) edge [bend right] node {a} (q1)
+    (q3) edge [bend right] node {b} (q0)
+    (q3) edge [bend right] node {a} (q4)
+    (q3) edge node [right] {$\lambda$} (q1)
+    (q3) edge node [right] {$\lambda$} (q2)
+    (q3) edge [loop below] node {a} ()
+    (q4) edge [bend right] node {b} (q3)
+    (q4) edge node [above right] {$\lambda$} (q2)
+    (q4) edge [in=45, out=90, looseness=5] node {b} (q4);
+\end{tikzpicture}
+
+
+\begin{align*}
+\begin{array}{|c|c|c|}
+\hline
+\text{ Vom Elimina: } \delta(q_{i_1}, \lambda) \ni q_{i_2}  & \text{ Avem: } \delta(q_{i_2}, x) \ni q_{i_3} & \text{ Adaugam: } \delta(q_{i_1}, x) \ni q_{i_3} \\
+\hline
+\hline
+\delta(q_0, \lambda) \ni q_1 & \delta(q_1, b) \ni q_2 & \delta(q_0, b) \ni q_2\\
+\hline
+\delta(q_0, \lambda) \ni q_2 & \delta(q_2, a) \ni q_1 & \delta(q_0, a) \ni q_1\\
+\hline
+\delta(q_0, \lambda) \ni q_3 & \begin{array}{c}\delta(q_3, a) \supset {q_4, q_3}\\ \delta(q_3, b) \ni q_0 \end{array} & \begin{array}{c}\delta(q_0, a) \supset {q_4, q_3}\\ \delta(q_0, b) \ni q_0\end{array}\\
+\hline
+\delta(q_1, \lambda) \ni \varnothing &  & \\
+\hline
+\delta(q_2, \lambda) \ni \varnothing &  & \\
+\hline
+\delta(q_3, \lambda) \ni q_1 & \delta(q_1, b) \ni q_2 & \delta(q_3, b) \ni q_2\\
+\hline
+\delta(q_3, \lambda) \ni q_2 & \delta(q_2, a) \ni q_1 & \delta(q_3, a) \ni q_1\\
+\hline
+\delta(q_4, \lambda) \ni q_2 & \delta(q_2, a) \ni q_1 & \delta(q_4, a) \ni q_1\\
+\hline
+\delta(q_5, \lambda) \ni q_0 & \delta(q_0, a) \ni q_1 & \delta(q_5, a) \ni q_1\\
+\hline
+\delta(q_5, \lambda) \ni q_1 & \delta(q_1, b) \ni q_2 & \delta(q_5, b) \ni q_2\\
+\hline
+\delta(q_5, \lambda) \ni q_2 & \delta(q_2, a) \ni q_1 & \delta(q_5, a) \ni q_1\\
+\hline
+\delta(q_5, \lambda) \ni q_3 & \begin{array}{c}\delta(q_3, a) \supset {q_4, q_3}\\ \delta(q_3, b) \ni q_0 \end{array} & \begin{array}{c}\delta(q_5, a) \supset {q_4, q_3}\\ \delta(q_5, b) \ni q_0\end{array}\\
+\hline
+\end{array}
+\end{align*}
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting, draw=blue] (q5) {$q_5$};
+  \node[state, accepting] (q0) [above=of q5] {$q_0$};
+  \node[state] (q3) [right=of q0] {$q_3$};
+  \node[state] (q4) [right=of q3] {$q_4$};
+  \node[state] (q1) [above right=of q0] {$q_1$};
+  \node[state] (q2) [right=of q1] {$q_2$};
+  
+  \path[->, dashed, blue]
+    (q5) edge [in=180, out=135] node {a} (q1)
+    (q5) edge [in=0, out=0, looseness=1.75] node [right] {b} (q2)
+    (q5) edge [in=270, out=-20] node {a} (q4)
+    (q4) edge [in=40, out=75, looseness=1.75] node [above] {a} (q1);
+  \path[->, dashed, red]
+    (q0) edge [in=135, out=95] node {b} (q2)
+    (q0) edge [in=240, out=270] node {a} (q4)
+    (q0) edge [loop left] node {b} ();
+  \path[->]
+    (q5) edge node [below right] {a} (q3)
+    (q5) edge node {\color{blue}{b}} (q0)
+    (q0) edge [bend right] node {\color{blue}{a}} (q3)
+    (q0) edge node {a} (q1)
+    (q1) edge [bend right] node {b} (q2)
+    (q2) edge [bend right] node {a} (q1)
+    (q3) edge [bend right] node {b} (q0)
+    (q3) edge [bend right] node {a} (q4)
+    (q3) edge node [right] {\color{blue}{a}} (q1)
+    (q3) edge node [right] {\color{blue}{b}} (q2)
+    (q3) edge [loop below] node {a} ()
+    (q4) edge [bend right] node {b} (q3)
+    (q4) edge [in=45, out=90, looseness=5] node {b} (q4);
+\end{tikzpicture}
+
+\begin{align*}
+\begin{array}{|c|c|c|c|c|}
+\hline
+\delta \; \lambda-NFA & a & b & \lambda & \lambda* \\
+\hline
+\hline
+q_0 \in F & \{q_1\} & \varnothing & \{q_3\} & \langle q_0 \rangle = \{q_0, q_1, q_2, q_3\}\\
+\hline
+q_1 & \varnothing & \{q_2\} & \varnothing & \langle q_1 \rangle = \{q_1\}\\
+\hline
+q_2 & \{q_1\} & \varnothing & \varnothing & \langle q_2 \rangle = \{q_2\}\\
+\hline
+q_3 & \{q_3, q_4\} & \{q_0\} & \{q_1, q_2\} & \langle q_3 \rangle = \{q_1, q_2, q_3\}\\
+\hline
+q_4 & \varnothing & \{q_3, q_4\} & \{q_2\} & \langle q_4 \rangle = \{q_2, q_4\}\\
+\hline
+q_5 \text{ init } & \{q_3\} & \varnothing & \{q_0\} & \langle q_5 \rangle = \{q_0, q_1, q_2, q_3, q_5\}\\
+\hline
+\end{array}
+\end{align*}
+
+\begin{align*}
+\begin{array}{|c|c|c|}
+\hline
+\lambda-NFA & \lambda* a \lambda* & \lambda* b \lambda* \\
+\hline
+\hline
+q_0 \in F & q_0 \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3\} \stackrel{a}{\to} \{q_1, q_3, q_4\} \stackrel{\lambda*}{\to} \{q_1, q_2, q_3, q_4\} & q_0 \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3\} \stackrel{b}{\to} \{q_0, q_2\} \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3\}\\
+\hline
+q_1 & q_1 \stackrel{\lambda*}{\to} \{q_1\} \stackrel{a}{\to} \varnothing \stackrel{\lambda*}{\to} \varnothing & q_1 \stackrel{\lambda*}{\to} \{q_1\} \stackrel{b}{\to} \{q_2\} \stackrel{\lambda*}{\to} \{q_2\}\\
+\hline
+q_2 & q_2 \stackrel{\lambda*}{\to} \{q_2\} \stackrel{a}{\to} \{q_2\} \stackrel{\lambda*}{\to} \{q_2\} & q_2 \stackrel{\lambda*}{\to} \{q_2\} \stackrel{b}{\to} \varnothing \stackrel{\lambda*}{\to} \varnothing\\
+\hline
+q_3 & q_3 \stackrel{\lambda*}{\to} \{q_1, q_2, q_3\} \stackrel{a}{\to} \{q_1, q_3, q_4\} \stackrel{\lambda*}{\to} \{q_1, q_2, q_3, q_4\} & q_3 \stackrel{\lambda*}{\to} \{q_1, q_2, q_3\} \stackrel{b}{\to} \{q_1, q_2\} \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3\}\\
+\hline
+q_4 & q_4 \stackrel{\lambda*}{\to} \{q_2, q_4\} \stackrel{a}{\to} \{q_1\} \stackrel{\lambda*}{\to} \{q_1\} & q_4 \stackrel{\lambda*}{\to} \{q_2, q_4\} \stackrel{b}{\to} \{q_3, q_4\} \stackrel{\lambda*}{\to} \{q_1, q_2, q_3, q_4\}\\
+\hline
+q_5 \text{ init } & q_5 \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3, q_5\} \stackrel{a}{\to} \{q_1, q_3, q_4\} \stackrel{\lambda*}{\to} \{q_1, q_2, q_3, q_4\} & q_5 \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3, q_5\} \stackrel{b}{\to} \{q_0, q_2\} \stackrel{\lambda*}{\to} \{q_0, q_1, q_2, q_3\}\\
+\hline
+\end{array}
+\end{align*}
+
+\begin{align*}
+\begin{array}{|c|c|c|}
+\hline
+\delta \; NFA & a & b \\
+\hline
+\hline
+q_0 \in F & q_{1234} = \{q_1, q_2, q_3, q_4\} & q_{0123} = \{q_0, q_1, q_2, q_3\}\\
+\hline
+q_1 & \varnothing & \{q_2\}\\
+\hline
+q_2 & \{q_1\} & \varnothing\\
+\hline
+q_3 & q_{1234} = \{q_1, q_2, q_3, q_4\} & q_{0123} = \{q_0, q_1, q_2, q_3\}\\
+\hline
+q_4 & \{q_1\} & q_{1234} = \{q_1, q_2, q_3, q_4\}\\
+\hline
+q_5 \text{ init } \color{blue}{\in F} & q_{1234} = \{q_1, q_2, q_3, q_4\} & q_{0123} = \{q_0, q_1, q_2, q_3\}\\
+\hline
+\end{array}
+\end{align*}
+
+\begin{align*}
+\begin{array}{|c|c|c|}
+\hline
+\delta \; DFA & a & b\\
+\hline
+\hline
+q_5 \text{ init } \in F & q_{1234} & q_{0123}\\
+\hline
+q_{1234} & q_{1234} & q_{01234}\\
+\hline
+q_{0123} \in F & q_{1234} & q_{0123}\\
+\hline
+q_{01234} \in F & q_{1234} & q_{01234}\\
+\hline
+\end{array}
+\end{align*}
+
+\begin{tikzpicture}[shorten >=1pt, node distance=2.5cm, on grid, auto]
+  \node[state, initial, accepting] (q5) {$q_5$};
+  \node[state] (q0) [below=of q5] {$q_{1234}$};
+  \node[state, accepting] (q3) [right=of q5] {$q_{0123}$};
+  \node[state, accepting] (q4) [below=of q3] {$q_{01234}$};
+  
+  \path[->]
+    (q5) edge node {a} (q0)
+    (q5) edge node {b} (q3)
+    (q0) edge [loop below] node {a} ()
+    (q0) edge [bend right]node {b} (q4)
+    (q3) edge node {a} (q0)
+    (q3) edge [loop right] node {b} ()
+    (q4) edge [bend right] node {a} (q0)
+    (q4) edge [loop right] node {b} (q4);
+\end{tikzpicture}
+
+
+\end{document}
